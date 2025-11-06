@@ -7,7 +7,7 @@ using VentasDomain.Entities.Csv;
 namespace VentasAplication.Services
 {
     /// <summary>
-    /// Servicio para gestionar operaciones con clientes desde archivos CSV
+   
     /// </summary>
     public class CustomerService : ICustomerService
     {
@@ -25,7 +25,7 @@ namespace VentasAplication.Services
         }
 
         /// <summary>
-        /// Obtiene todos los clientes del archivo CSV
+        /// clientes del archivo CSV
         /// </summary>
         public async Task<IEnumerable<Customer>> GetAllCustomersAsync()
         {
@@ -56,53 +56,6 @@ namespace VentasAplication.Services
             });
         }
 
-        /// <summary>
-        /// Obtiene un cliente por su ID
-        /// </summary>
-        public async Task<Customer?> GetCustomerByIdAsync(string customerId)
-        {
-            var customers = await GetAllCustomersAsync();
-            return customers.FirstOrDefault(c => c.CustomerID == customerId);
-        }
-
-        /// <summary>
-        /// Obtiene el conteo total de clientes
-        /// </summary>
-        public async Task<int> GetCustomersCountAsync()
-        {
-            var customers = await GetAllCustomersAsync();
-            return customers.Count();
-        }
-
-        /// <summary>
-        /// Busca clientes por nombre (FirstName o LastName)
-        /// </summary>
-        public async Task<IEnumerable<Customer>> SearchCustomersByNameAsync(string name)
-        {
-            var customers = await GetAllCustomersAsync();
-            return customers.Where(c =>
-                c.FirstName.Contains(name, StringComparison.OrdinalIgnoreCase) ||
-                c.LastName.Contains(name, StringComparison.OrdinalIgnoreCase)
-            );
-        }
-
-        /// <summary>
-        /// Obtiene clientes filtrados por ciudad
-        /// </summary>
-        public async Task<IEnumerable<Customer>> GetCustomersByCityAsync(string city)
-        {
-            var customers = await GetAllCustomersAsync();
-            return customers.Where(c =>
-                c.City.Equals(city, StringComparison.OrdinalIgnoreCase)
-            );
-        }
-
-        /// <summary>
-        /// Limpia el caché de clientes (útil si el archivo cambia)
-        /// </summary>
-        public void ClearCache()
-        {
-            _cachedCustomers = null;
-        }
+       
     }
 }
